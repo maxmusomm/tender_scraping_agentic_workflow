@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+.env
+
+# Google Credentials
+credentials.json
+token.json
+
+# Project Artifacts
+temp/
+logs/
+exports/
+raw/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

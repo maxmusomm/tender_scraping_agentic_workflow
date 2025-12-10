@@ -1,0 +1,11 @@
+---
+- id: sample_tenders
+  name: ZPPA eProcure
+  url: "https://eprocure.zppa.org.zm/epps/quickSearchAction.do?searchSelect=6&selectedItem=quickSearchAction.do%3FsearchSelect%3D6"
+  parser: llm
+  rate_limit_per_min: 30
+  # No selectors needed for LLM parser, just the URL.
+  # The LLM will receive the page content and extract the schema.
+  notes: |
+    - Using LLM-based extraction.
+    - Page content is sent to Gemini API to identify tenders.
