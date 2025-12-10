@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+# Add parent directory to path so we can import execution modules
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel
 from typing import Optional
@@ -10,6 +16,10 @@ app = FastAPI()
 class ScrapeRequest(BaseModel):
     url: str
     gemini_api_key: Optional[str] = None
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
 
 @app.post("/scrape")
 async def scrape_endpoint(request: ScrapeRequest):

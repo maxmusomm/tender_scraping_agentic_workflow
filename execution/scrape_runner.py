@@ -20,8 +20,7 @@ from bs4 import BeautifulSoup
 from loguru import logger
 
 # Local modules
-# Local modules
-from execution.config import RAW_DIR, EXPORTS_DIR, get_env
+from execution.config import RAW_DIR, EXPORTS_DIR, get_env, ensure_directories
 from execution.llm_extractor import extract_with_llm
 from execution.google_sheets import upload_to_sheets
 
@@ -96,6 +95,9 @@ def export_to_csv(records: list, target_id: str) -> Path:
 
 def run_scrape(target_id: str, dry_run: bool, commit: bool):
     """Main scraping workflow."""
+    # Ensure temp directories exist (no-op in serverless with /tmp)
+    ensure_directories()
+    
     logger.info(f"Starting LLM scrape run for: {target_id}")
     
     # Load target configuration
